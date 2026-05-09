@@ -1,6 +1,8 @@
 package com.example.financeTracker.moduls;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -19,7 +21,7 @@ public class Users implements UserDetails {
             allocationSize = 1
     )
     @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
+            strategy = GenerationType.IDENTITY,
             generator = "User_sequence"
     )
     @Column(name = "UserId", nullable = false, unique = true)
@@ -35,14 +37,15 @@ public class Users implements UserDetails {
     @JsonManagedReference
     private List<Account> accounts = new ArrayList<>();
 
-    public Users(String userName, String email, String password) {
-        userName = userName;
-        email = email;
-        password = password;
-    }
-
     public Users() {
     }
+
+    public Users(String userName, String email, String password) {
+        this.userName = userName;
+        this.email = email;
+        this.password = password;
+    }
+
 
     public Integer getUserId() {
         return UserId;

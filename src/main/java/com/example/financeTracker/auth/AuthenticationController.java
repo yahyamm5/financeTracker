@@ -27,8 +27,21 @@ public class AuthenticationController {
     @PostMapping("/login")
     public ResponseEntity<AuthenticationResponse> authenticate(@RequestBody AuthenticationRequest request, HttpServletResponse response) {
         AuthenticationResponse authResponse = service.authenticate(request);
+        return new ResponseEntity<AuthenticationResponse>(authResponse, HttpStatus.OK);
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthenticationResponse> refresh(
+            @CookieValue(name = "jwt", required = false) String token,
+            HttpServletResponse response
+    ) {
+        if (token == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        AuthenticationResponse authResponse = service.refreshToken(token);
         createCookie(response, authResponse.getToken());
-        return new  ResponseEntity<AuthenticationResponse>(service.authenticate(request), HttpStatus.OK);
+
+        return new ResponseEntity<>(authResponse, HttpStatus.OK);
     }
 
     @PostMapping("/logout")

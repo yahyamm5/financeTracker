@@ -4,8 +4,10 @@ import com.example.financeTracker.Service.AccountService;
 import com.example.financeTracker.Service.ChartsService;
 import com.example.financeTracker.moduls.Account;
 import com.example.financeTracker.moduls.Charts;
+import com.example.financeTracker.moduls.Users;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,9 +23,14 @@ public class ChartsController {
         this.chartsService = chartsService;
     }
 
-    @PostMapping("/add")
-    public ResponseEntity<Charts> CreateNewCharts(@RequestBody Charts newChart) {
-        return new ResponseEntity<Charts>(chartsService.CreateChart(newChart), HttpStatus.CREATED);
+    @PostMapping("/add/{accountId}")
+    public ResponseEntity<Charts> CreateNewCharts(@RequestBody Charts newChart,@PathVariable Integer accountId, Authentication authentication) {
+
+        Users currentUser = (Users) authentication.getPrincipal();
+
+        Charts createdChart = chartsService.CreateChart(newChart,accountId,currentUser);
+
+        return new ResponseEntity<Charts>(createdChart, HttpStatus.CREATED);
     }
 
     @GetMapping("/all")

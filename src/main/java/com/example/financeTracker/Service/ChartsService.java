@@ -2,7 +2,9 @@ package com.example.financeTracker.Service;
 
 import com.example.financeTracker.Repositors.AccountRepository;
 import com.example.financeTracker.Repositors.ChartsRepository;
+import com.example.financeTracker.moduls.Account;
 import com.example.financeTracker.moduls.Charts;
+import com.example.financeTracker.moduls.Users;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,13 +16,25 @@ public class ChartsService {
 
     @Autowired
     private final ChartsRepository chartsRepository;
+    private final AccountRepository accountRepository;
 
-    public ChartsService(ChartsRepository chartsRepository) {
+    public ChartsService(ChartsRepository chartsRepository,AccountRepository accountRepository) {
         this.chartsRepository = chartsRepository;
+        this.accountRepository = accountRepository;
     }
 
     @Transactional
-    public Charts CreateChart(Charts newChart) {
+    public Charts CreateChart(Charts newChart, Integer accountId, Users user) {
+
+        Account account = accountRepository.findById(accountId)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+
+        if (!account.getUser().getUserId().equals(user.getUserId())) {
+            throw new RuntimeException("Unauthorized: This account does not belong to you.");
+        }
+
+
+        newChart.setAccount(account);
         return chartsRepository.save(newChart);
     }
 
@@ -32,4 +46,5 @@ public class ChartsService {
         newChart.setChartId(id);
         return chartsRepository.save(newChart);
     }
+
 }

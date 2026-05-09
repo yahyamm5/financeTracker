@@ -26,7 +26,7 @@ public class Charts {
     @Column(name = "Description", nullable = true)
     private String Description;
     @ManyToOne
-    @JoinColumn(name = "UserId", nullable = false)
+    @JoinColumn(name = "account_id", nullable = true)
     @JsonBackReference
     private Account account;
 

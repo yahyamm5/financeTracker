@@ -24,6 +24,8 @@ public class Account {
     @Column(name = "AccountId", nullable = false, unique = true)
     @Id
     private Integer AccountId;
+    @Column(name = "accountname")
+    private String accountname;
     @Column(name = "credit")
     private double credit;
     @ManyToOne
@@ -34,7 +36,8 @@ public class Account {
     @JsonManagedReference
     private List<Charts> charts = new ArrayList<>();
 
-    public Account(double credit, Users user) {
+    public Account(String accountname, double credit, Users user) {
+        this.accountname = accountname;
         this.credit = credit;
         this.user = user;
     }
@@ -47,6 +50,14 @@ public class Account {
 
     public void setAccountId(Integer accountId) {
         AccountId = accountId;
+    }
+
+    public String getAccountname() {
+        return accountname;
+    }
+
+    public void setAccountname(String accountname) {
+        this.accountname = accountname;
     }
 
     public double getCredit() {
@@ -77,8 +88,10 @@ public class Account {
     public String toString() {
         return "Account{" +
                 "AccountId=" + AccountId +
+                ", accountname='" + accountname + '\'' +
                 ", credit=" + credit +
+                ", user=" + user +
+                ", charts=" + charts +
                 '}';
     }
-
 }

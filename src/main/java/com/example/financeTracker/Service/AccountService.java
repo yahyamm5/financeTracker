@@ -24,10 +24,6 @@ public class AccountService {
         this.usersRepository = usersRepository;
     }
 
-    public AccountService(AccountRepository accountRepository) {
-        this.accountRepository = accountRepository;
-    }
-
     @Transactional
     public Account CreateAccount(Account newAccount) {
         return accountRepository.save(newAccount);
@@ -45,6 +41,10 @@ public class AccountService {
     public List<Account> findAllAccountsByUser(Integer userId) {
         Users user = usersRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + userId));
+        return accountRepository.findAccountByUser(user);
+    }
+
+    public List<Account> findAccountsByAuthenticatedUser(Users user) {
         return accountRepository.findAccountByUser(user);
     }
 }

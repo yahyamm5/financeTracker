@@ -22,7 +22,7 @@ public class AuthenticationService {
         usersRepository.save(request);
 
         var jwtToken = jwtService.generateToken(request);
-        return new AuthenticationResponse(jwtToken);
+        return new AuthenticationResponse(jwtToken, request.getUserId());
     }
 
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
@@ -31,8 +31,21 @@ public class AuthenticationService {
         );
 
         var user = usersRepository.findByEmail(request.getEmail()).orElseThrow();
+        var user_id = user.getUserId();
         var jwtToken = jwtService.generateToken(user);
-        return new AuthenticationResponse(jwtToken);
+        return new AuthenticationResponse(jwtToken,user_id);
+    }
+
+    public AuthenticationResponse refreshToken(String token) {
+
+        String userEmail = jwtService.extractUsername(token);
+        var user = usersRepository.findByEmail(userEmail).orElseThrow();
+
+        if (jwtService.isTokenValid(token, user)) {
+            var newToken = jwtService.generateToken(user);
+            return new AuthenticationResponse(newToken, user.getUserId());
+        }
+        throw new RuntimeException("Invalid Refresh Token");
     }
 
 
