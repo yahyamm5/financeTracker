@@ -85,7 +85,7 @@ export const UserApiStore = create(persist((set) => ({
     fetchChartsByAccount: async (accountId) => {
         set({ loading: true });
         try {
-            const response = await api.get(`/Charts/account/${accountId}`);
+            const response = await api.get(`/Charts/account-charts/${accountId}`);
             set({ charts: response.data, loading: false });
         } catch (e) {
             console.error(e);
@@ -105,6 +105,17 @@ export const UserApiStore = create(persist((set) => ({
         }
     },
 
+    deleteAccount: async (accountId) => {
+        set({ loading: true })
+        try {
+            await api.delete(`/Accounts/delete/${accountId}`);
+            set({ success: true, loading: false })
+        } catch (error) {
+            console.log(error);
+            set({ loading: false, error: error });
+        }
+    },
+
     addChart: async (accountId,amount,description,tname) => {
         set({loading: true  })
         try{
@@ -116,7 +127,18 @@ export const UserApiStore = create(persist((set) => ({
             set({ loading: false, success: false })
             throw e;
         }
-    }
+    },
+
+    deleteChart: async (chartId) => {
+        set({ loading: true })
+        try {
+            await api.delete(`/Charts/delete/${chartId}`);
+            set({ success: true, loading: false })
+        } catch (error) {
+            console.log(error);
+            set({ loading: false, error: error });
+        }
+    },
 
 }), {
     name: 'auth-storage',

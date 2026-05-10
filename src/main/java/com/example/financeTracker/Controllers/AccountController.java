@@ -56,6 +56,12 @@ public class AccountController {
         return new ResponseEntity<>(accounts, HttpStatus.OK);
     }
 
+    @ResponseStatus(HttpStatus.OK)
+    @DeleteMapping("/delete/{account_id}")
+    public void deleteById(@PathVariable("account_id") Integer accountId) {
+        accountService.deleteAccount(accountId);
+    }
+
     @GetMapping("/my-accounts")
     public ResponseEntity<List<Account>> getMyAccounts(Authentication authentication) {
 

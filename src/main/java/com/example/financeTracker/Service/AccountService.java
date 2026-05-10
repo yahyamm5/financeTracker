@@ -44,6 +44,10 @@ public class AccountService {
         return accountRepository.findAccountByUser(user);
     }
 
+    public void deleteAccount(Integer id) {
+        accountRepository.deleteById(id);
+    }
+
     public List<Account> findAccountsByAuthenticatedUser(Users user) {
         return accountRepository.findAccountByUser(user);
     }

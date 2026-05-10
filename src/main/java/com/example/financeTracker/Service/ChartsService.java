@@ -1,5 +1,6 @@
 package com.example.financeTracker.Service;
 
+import com.example.financeTracker.DTO.ChartsDTO;
 import com.example.financeTracker.Repositors.AccountRepository;
 import com.example.financeTracker.Repositors.ChartsRepository;
 import com.example.financeTracker.moduls.Account;
@@ -42,9 +43,35 @@ public class ChartsService {
         return chartsRepository.findAll();
     }
 
+    public List<ChartsDTO> AllAccountCharts(Integer accountId, Users user) {
+
+        Account account = accountRepository.findById(accountId)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+
+        if (!account.getUser().getUserId().equals(user.getUserId())) {
+            throw new RuntimeException("Unauthorized: This account does not belong to you.");
+        }
+
+        return chartsRepository.findAllChartsByAccount(account)
+                .stream()
+                .map(chart -> ChartsDTO.builder()
+                        .chartId(chart.getChartId())
+                        .tname(chart.getTName())
+                        .description(chart.getDescription())
+                        .amount(chart.getAmount())
+                        .accountId(chart.getAccount().getAccountId())
+                        .build())
+                .toList();
+
+    }
+
     public Charts updateChart(Charts newChart,Integer id) {
         newChart.setChartId(id);
         return chartsRepository.save(newChart);
+    }
+
+    public void deleteChart(Integer id) {
+        chartsRepository.deleteById(id);
     }
 
 }

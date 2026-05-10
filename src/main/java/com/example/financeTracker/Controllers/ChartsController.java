@@ -1,5 +1,6 @@
 package com.example.financeTracker.Controllers;
 
+import com.example.financeTracker.DTO.ChartsDTO;
 import com.example.financeTracker.Service.AccountService;
 import com.example.financeTracker.Service.ChartsService;
 import com.example.financeTracker.moduls.Account;
@@ -8,6 +9,7 @@ import com.example.financeTracker.moduls.Users;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -38,8 +40,25 @@ public class ChartsController {
         return new ResponseEntity<List<Charts>>(chartsService.AllCharts(), HttpStatus.FOUND);
     }
 
+    @GetMapping("/account-charts/{accountId}")
+    public ResponseEntity<List<ChartsDTO>> AllAccountCharts(@PathVariable Integer accountId, Authentication authentication) {
+
+        Users currentUser = (Users) authentication.getPrincipal();
+
+        List<ChartsDTO> AllChartsByAccount = chartsService.AllAccountCharts(accountId,currentUser);
+
+        return new ResponseEntity<>(AllChartsByAccount, HttpStatus.OK);
+    }
+
     @PutMapping("/update/{chart_id}")
     public ResponseEntity<Charts> UpdateChart(@RequestBody Charts chart,@PathVariable("chart_id") Integer id) {
         return new ResponseEntity<Charts>(chartsService.updateChart(chart,id), HttpStatus.CREATED);
     }
+
+    @ResponseStatus(HttpStatus.OK)
+    @DeleteMapping("/delete/{chart_id}")
+    public void deleteChart(@PathVariable("chart_id") Integer id) {
+        chartsService.deleteChart(id);
+    }
+
 }

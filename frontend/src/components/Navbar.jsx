@@ -44,8 +44,8 @@ const Navbar = () => {
     <AppBar position="fixed" color="inherit" elevation={0} sx={{ borderBottom: '1px solid #dbdbdb' }}>
       <Container maxWidth="md">
         <Toolbar sx={{ display: 'flex', justifyContent: 'space-between', px: 0 }}>
-          <Typography variant="h5" sx={{ fontWeight: 'bold', fontFamily: 'serif' }}>
-            SocialApp
+          <Typography variant="h4" sx={{ fontWeight: 'bold', fontFamily: 'serif' }}>
+            <span style={{ color: '#1976d2' }}>F</span>in<span style={{ color: '#1976d2' }} >T</span>rack
           </Typography>
 
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
