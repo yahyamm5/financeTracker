@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, TextField, Button, Typography, Paper } from '@mui/material';
 import { UserApiStore } from '../api/ApiStore';
+import AIChatBox from './AIChatBox';
 
 const CreateAccountForm = () => {
     const { createNewAccount, loading, fetchMyAccounts } = UserApiStore();
@@ -51,6 +52,7 @@ const CreateAccountForm = () => {
                     {loading ? 'Adding...' : 'Add Account'}
                 </Button>
             </Box>
+            <AIChatBox/>
         </Paper>
     );
 };

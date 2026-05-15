@@ -140,6 +140,21 @@ export const UserApiStore = create(persist((set) => ({
         }
     },
 
+    sendMessage: async (message) => {
+        set({ loading: true });
+        try {
+            const response = await axios.get(`http://localhost:8080/api/chat`, {
+                params: { message },
+                withCredentials: true
+            });
+            set({ loading: false });
+            return response.data;
+        } catch (error) {
+            set({ loading: false, error: error });
+            return "Sorry, I'm having trouble connecting to the financial assistant.";
+        }
+    },
+
 }), {
     name: 'auth-storage',
     partialize: (state) => ({

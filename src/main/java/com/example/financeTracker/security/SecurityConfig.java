@@ -33,6 +33,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v12/auth/**").permitAll()
                         .requestMatchers("/api/v12/Accounts/**").authenticated()
                         .requestMatchers("/api/v12/Charts/**").authenticated()
+                        .requestMatchers("/api/chat/**").permitAll()
+                        .requestMatchers("/api/analyze-expense/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

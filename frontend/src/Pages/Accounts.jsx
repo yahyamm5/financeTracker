@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import CreateAccountForm from '../components/CreateAccountForm';
 import Navbar from '../components/Navbar';
 import { Trash2 } from 'lucide-react';
+import AIChatBox from '../components/AIChatBox';
 
 const Accounts = () => {
 
@@ -28,6 +29,7 @@ const Accounts = () => {
         await deleteAccount(e)
         navigate(0);
     } 
+
 
   return (
 <Box sx={{ p: 10 }} >
@@ -72,6 +74,7 @@ const Accounts = () => {
                     </TableBody>
                 </Table>
             </TableContainer>
+            <AIChatBox/>
         </Box>
   )
 }
