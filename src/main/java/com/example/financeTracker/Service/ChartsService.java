@@ -15,7 +15,6 @@ import java.util.List;
 @Service
 public class ChartsService {
 
-    @Autowired
     private final ChartsRepository chartsRepository;
     private final AccountRepository accountRepository;
 

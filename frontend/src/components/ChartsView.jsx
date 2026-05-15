@@ -5,6 +5,7 @@ import { Box, Typography, CircularProgress, Paper, ListItem, ListItemText, IconB
 import CreateChartForm from './CreateChartForm';
 import { useNavigate } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
+import AIChatBox from './AIChatBox';
 
 const ChartsView = () => {
     const { accountId } = useParams();
@@ -50,6 +51,7 @@ const ChartsView = () => {
                     <Typography sx={{ p: 2 }}>No charts found for this account.</Typography>
                 )}
             </Paper>
+            <AIChatBox/>
         </Box>
     );
 };

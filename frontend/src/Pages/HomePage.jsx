@@ -12,6 +12,7 @@ import { Shield, Wallet, FolderKanban ,TrendingUp   } from "lucide-react";
 
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import AIChatBox from "../components/AIChatBox";
 
 const FeatureCard = ({ icon, title, description }) => (
   
@@ -175,6 +176,7 @@ const HomePage = () => {
           </Typography>
         </Container>
       </Box>
+      <AIChatBox/>
     </Box>
   );
 };

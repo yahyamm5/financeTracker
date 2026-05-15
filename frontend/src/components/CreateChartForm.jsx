@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, TextField, Button, Typography, Paper } from '@mui/material';
 import { UserApiStore } from '../api/ApiStore';
 import { useParams } from 'react-router-dom';
+import AIChatBox from './AIChatBox';
 
 const CreateChartForm = () => {
     const { accountId } = useParams();
@@ -61,6 +62,7 @@ const CreateChartForm = () => {
                     {loading ? 'Saving...' : 'Add Chart'}
                 </Button>
             </Box>
+            <AIChatBox/>
         </Paper>
     );
 };
