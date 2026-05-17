@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AccountService {
@@ -51,4 +52,9 @@ public class AccountService {
     public List<Account> findAccountsByAuthenticatedUser(Users user) {
         return accountRepository.findAccountByUser(user);
     }
+
+    public Optional<Account> findAccountById(Integer id) {
+        return accountRepository.findById(id);
+    }
+
 }

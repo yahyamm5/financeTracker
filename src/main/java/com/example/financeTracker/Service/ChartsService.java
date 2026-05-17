@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ChartsService {
@@ -33,9 +34,10 @@ public class ChartsService {
             throw new RuntimeException("Unauthorized: This account does not belong to you.");
         }
 
-
+        
         newChart.setAccount(account);
         return chartsRepository.save(newChart);
+
     }
 
     public List<Charts> AllCharts() {
@@ -72,5 +74,6 @@ public class ChartsService {
     public void deleteChart(Integer id) {
         chartsRepository.deleteById(id);
     }
+
 
 }
