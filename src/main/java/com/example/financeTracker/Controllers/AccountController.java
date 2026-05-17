@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v12/Accounts")
@@ -73,6 +74,11 @@ public class AccountController {
         List<Account> accounts = accountService.findAccountsByAuthenticatedUser(currentUser);
 
         return new ResponseEntity<>(accounts, HttpStatus.OK);
+    }
+
+    @GetMapping("/AccountById/{account_id}")
+    public ResponseEntity<Optional<Account>> findById(@PathVariable Integer account_id) {
+        return new ResponseEntity<>(accountService.findAccountById(account_id), HttpStatus.OK);
     }
 
 }

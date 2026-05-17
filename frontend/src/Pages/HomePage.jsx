@@ -51,7 +51,6 @@ const HomePage = () => {
     <Box sx={{ flexGrow: 1, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar />
 
-      {/* Hero Section */}
       <Box 
         sx={{ 
           pt: 12, 
@@ -115,7 +114,6 @@ const HomePage = () => {
         </Container>
       </Box>
 
-      {/* Features Section */}
       <Container maxWidth="lg" sx={{ py: 12 }}>
         <Typography 
           variant="h4" 
@@ -152,7 +150,7 @@ const HomePage = () => {
         </Grid>
       </Container>
 
-      {/* Statistics / Trust Section */}
+
       <Box sx={{ bgcolor: 'grey.50', py: 8, borderY: '1px solid', borderColor: 'divider' }}>
         <Container maxWidth="lg">
           <Grid container spacing={4} textAlign="center">
@@ -168,7 +166,6 @@ const HomePage = () => {
         </Container>
       </Box>
 
-      {/* Footer */}
       <Box sx={{ bgcolor: 'white', py: 6, mt: 'auto', borderTop: '1px solid', borderColor: 'divider' }}>
         <Container maxWidth="lg">
           <Typography variant="body2" color="text.secondary" align="center">
